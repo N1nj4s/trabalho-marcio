@@ -1,0 +1,16 @@
+README - Prova Computação Gráfica
+Este pequeno aplicativo web (index.html + script.js) implementa as operações pedidas no PDF:
+1. Carregar imagem e exibir dimensões.
+2. Reduções: 75%, 50%, 25%.
+3. Conversão para WEBP (mostra tamanho antes/depois).
+4. Espelhamento vertical (flip top-bottom).
+5. Conversão para tons de cinza.
+6. Histogramas R,G,B e estatísticas (min, max, média, mediana, desvio-padrão).
+7. Estrutura: bits por canal, canais, dimensões, tamanho em memória (ImageData).
+Como usar:
+- Abra index.html em um navegador moderno (Chrome/Edge/Firefox).
+- Carregue uma imagem e clique em "Processar".
+- Faça download individual dos resultados ou baixe o arquivo results.tar com todos os arquivos gerados.
+Observações:
+- O app roda 100% no cliente (navegador). O arquivo tar gerado é um tar simples sem compressão.
+- O cálculo usa ImageData (8 bits por canal) — a maioria das imagens usuais usa 8 bits por canal.

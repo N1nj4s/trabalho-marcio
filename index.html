@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prova - Computação Gráfica</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:20px; background:#111; color:#eee; }
+    .row { display:flex; gap:16px; flex-wrap:wrap; }
+    .card { background:#1a1a1a; padding:12px; border-radius:10px; box-shadow: 0 6px 18px rgba(0,0,0,0.6); min-width:260px; }
+    img { max-width:100%; height:auto; display:block; border-radius:6px; }
+    canvas { display:block; max-width:100%; border-radius:6px; background:#222; }
+    button,input,select { padding:8px 10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; }
+    h2 { margin:6px 0 12px 0; font-size:18px; }
+    pre { background:#070707; padding:8px; border-radius:6px; overflow:auto; }
+    .small { font-size:13px; color:#bbb; }
+    .controls { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+    .stat { font-family: monospace; background:#0b0b0b; padding:6px; border-radius:6px; }
+    a.download { display:inline-block; margin-top:8px; text-decoration:none; border:1px solid #333; padding:6px 8px; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <h1>Prova — Operações de Imagem (Index + JavaScript)</h1>
+  <p class="small">Carregue uma imagem (PNG/JPG/BMP). O app mostra a original, reduz versões, converte para WEBP, aplica espelhamento e grayscale, gera histogramas e estatísticas.</p>
+
+  <div class="controls">
+    <input id="file" type="file" accept="image/*" />
+    <button id="process" disabled>Processar</button>
+    <button id="download-zip" disabled>Baixar ZIP resultados</button>
+  </div>
+
+  <div class="row">
+    <div class="card" style="flex:1 1 360px;">
+      <h2>Original</h2>
+      <div id="original-info" class="small">Nenhuma imagem.</div>
+      <img id="original-img" alt="" />
+    </div>
+
+    <div class="card" style="flex:1 1 360px;">
+      <h2>Operações</h2>
+      <div id="outputs"></div>
+    </div>
+
+    <div class="card" style="flex:1 1 360px;">
+      <h2>Histogramas & Estatísticas</h2>
+      <div id="histograms"></div>
+      <h3>Estatísticas (por canal)</h3>
+      <pre id="stats" class="stat">—</pre>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
